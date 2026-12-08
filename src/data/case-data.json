@@ -1,0 +1,444 @@
+{
+  "meta": {
+    "product": "Turnaround Command Center",
+    "company": "IKS Health",
+    "purpose": "Interview case prototype for the Director, PMO role",
+    "disclaimer": "Concept prototype for an interview case. Illustrative data from the case brief; not an IKS Health system.",
+    "currency": "US dollars unless marked ₹",
+    "horizonDays": 180,
+    "spelling": "British"
+  },
+  "screens": [
+    {"id": "answer", "n": 1, "nav": "Answer", "headline": "Protect three outcomes, renegotiate five, stop two programmes", "subhead": "A constraint problem, not a prioritisation problem. Technology squads and Operations senior managers set the pace."},
+    {"id": "commitments", "n": 2, "nav": "Commitments", "headline": "Two commitments hold with conditions; five need new terms", "subhead": "None of the seven is safe as written. Baselines for all seven are taken in days 0 to 30."},
+    {"id": "portfolio", "n": 3, "nav": "Portfolio", "headline": "The constraint is Technology and Operations managers", "subhead": "Every function is 60% to 80% over-demanded. The pause and the stop free mostly Sales and HR time, so work is sequenced through the two binding functions."},
+    {"id": "roadmap", "n": 4, "nav": "Roadmap", "headline": "One path through two scarce resources", "subhead": "Onboarding redesign sits between the governance reset and everything that earns money. Four weeks of buffer sit on the critical path."},
+    {"id": "operating-system", "n": 5, "nav": "Operating system", "headline": "A weekly decisions forum built for four hours", "subhead": "Decisions in under 7 days, against a median of 19 today. The thresholds are design targets, not industry norms."},
+    {"id": "deal", "n": 6, "nav": "$16M deal", "headline": "First services at day 60, full scope at day 120", "subhead": "Reject 60 days with 99% from day one. Offer a controlled pilot wave at day 60 and contractual full scope at about day 120."},
+    {"id": "stakeholders", "n": 7, "nav": "Stakeholders", "headline": "One trade per executive", "subhead": "Each executive gets something they want for one commitment the portfolio needs, settled one to one before the forum."},
+    {"id": "stress-test", "n": 8, "nav": "Stress test", "headline": "Stress test: what is stopped and what it costs", "subhead": "Four shocks at the steering committee make both stops stronger, and each needs a decision today."}
+  ],
+  "answer": {
+    "facts": [
+      {"id": "F1", "label": "Programmes", "from": "7", "to": "5"},
+      {"id": "F2", "label": "Claimed 12-month benefit", "from": "$28.0M", "to": "$13.8M", "note": "Unvalidated until Finance tests at day 30"},
+      {"id": "F3", "label": "Programme FTE", "value": "79 demanded against 47 available"},
+      {"id": "F4", "label": "New $16M client", "value": "Pilot at day 60, full scope about day 120"}
+    ]
+  },
+  "outcomes": [
+    {"id": "O1", "commitment": "C3", "name": "Client SLA", "icon": "shield-check", "current": 90, "target": 96, "unit": "%", "framing": "Protect first", "why": "Protects existing revenue; clients terminate on repeated misses", "trajectory": [{"day": 0, "value": 90}, {"day": 30, "value": 90}, {"day": 60, "value": 92}, {"day": 90, "value": 94}, {"day": 180, "value": 96}], "illustrative": true},
+    {"id": "O2", "commitment": "C5", "name": "New-client onboarding", "icon": "route", "current": 118, "target": 75, "unit": "days", "framing": "75 days for non-integration starts; integration clients on a 100 to 120 day plan", "why": "Unlocks new revenue and decides whether the $16M client can be served", "trajectory": [{"day": 0, "value": 118}, {"day": 90, "value": 90}, {"day": 180, "value": 75}], "illustrative": true},
+    {"id": "O3", "commitment": "C2", "name": "EBITDA margin", "icon": "trending-up", "current": 16.5, "target": 19.5, "unit": "%", "framing": "As a Finance-certified month-6 exit run-rate", "why": "The CEO's stated concern is that savings do not reach the P&L", "trajectory": [{"day": 0, "value": 16.5}, {"day": 180, "value": 19.5}], "illustrative": true}
+  ],
+  "verdicts": {
+    "keep-protect": "Keep and protect first",
+    "keep-conditional": "Keep, with conditions",
+    "renegotiate": "Renegotiate the terms"
+  },
+  "commitments": [
+    {"id": "C1", "name": "Revenue vs plan", "current": "-7%", "ask": "Back to plan trajectory", "verdict": "keep-conditional", "protected": false, "newTerms": "Back to plan run-rate by day 180, from converting the onboarding backlog and expanding existing accounts. The $16M client bills for at most about two months inside the window. If the bridge does not close, this joins the renegotiation list.", "judgedOn": "Run-rate against plan, supported by the bridge", "evidence": ["E9"]},
+    {"id": "C2", "name": "EBITDA margin", "current": "16.5%", "ask": "19.5%", "verdict": "renegotiate", "protected": true, "newTerms": "19.5% as a month-6 exit run-rate, certified by Finance at a defined gate, shown beside the reported in-period margin, with new-client ramp cost shown separately.", "judgedOn": "Finance-certified exit run-rate, shown beside the reported margin", "evidence": ["E1", "E2"]},
+    {"id": "C3", "name": "Client SLA", "current": "90%", "ask": "96%", "verdict": "keep-protect", "protected": true, "newTerms": "96% holds only if the new client's 45 FTE and integration work are not taken from existing accounts. The quality programme's on-track status is verified by day 30.", "judgedOn": "Realised outcome", "evidence": ["E10"]},
+    {"id": "C4", "name": "Voluntary attrition", "current": "25%", "ask": "Below 19%", "verdict": "renegotiate", "protected": false, "newTerms": "A 2 to 3 point trailing improvement, a visible fall in the quarterly run-rate, and critical-role and early-tenure exits reported separately.", "judgedOn": "Trailing improvement plus quarterly run-rate", "evidence": ["E3", "E4"]},
+    {"id": "C5", "name": "New-client onboarding", "current": "118 days", "ask": "75 days", "verdict": "renegotiate", "protected": true, "newTerms": "75 days for onboardings that need no new integration and start after the redesign is live. Integration-dependent clients are tracked against a 100 to 120 day plan, with client-dependency days counted apart.", "judgedOn": "Realised outcome for new non-integration starts; plan adherence for integration-dependent clients", "evidence": ["E5"]},
+    {"id": "C6", "name": "Tech-enabled work", "current": "22%", "ask": "34%", "verdict": "renegotiate", "protected": false, "newTerms": "34% moves to a later named date. Day 180 is judged on adoption: client-approved deployments live on already-standardised processes. The metric is defined before any target is accepted.", "judgedOn": "Adoption", "evidence": ["E6"]},
+    {"id": "C7", "name": "Strategic initiatives on time", "current": "48%", "ask": "At least 90%", "verdict": "renegotiate", "protected": false, "newTerms": "On time means critical-path milestones met against the day-30 baseline. Re-baselining happens only through change control and is reported separately. The measure is paired with Finance-validated benefits.", "judgedOn": "Critical-path milestones met against the day-30 baseline", "evidence": ["E7"]}
+  ],
+  "statusTypes": {
+    "on-track": {"label": "On track", "icon": "circle-check", "tone": "good"},
+    "at-risk": {"label": "At risk", "icon": "triangle-alert", "tone": "warning"},
+    "off-track": {"label": "Off track", "icon": "circle-x", "tone": "critical"},
+    "not-started": {"label": "Not started", "icon": "circle-dashed", "tone": "neutral"}
+  },
+  "decisionTypes": {
+    "accelerate": {"label": "Accelerate", "icon": "fast-forward", "tone": "journey-solid"},
+    "continue": {"label": "Continue and protect", "icon": "play", "tone": "journey-outline"},
+    "start-small": {"label": "Start small", "icon": "sprout", "tone": "journey-dashed"},
+    "re-scope": {"label": "Re-scope", "icon": "crop", "tone": "warning"},
+    "pause": {"label": "Pause", "icon": "pause", "tone": "neutral"},
+    "stop": {"label": "Stop as a programme", "icon": "square", "tone": "critical"}
+  },
+  "programmes": [
+    {"id": "P1", "short": "Onboarding redesign", "name": "Onboarding redesign", "spend": 1.6, "claimed": 4.5, "claimedRatio": 2.8, "status": "6 weeks late", "statusType": "off-track", "owner": "Named", "dependency": "Operations, IT, client data", "decision": "accelerate", "reason": "On the critical path for revenue, the 75-day target and the $16M client", "condition": "It draws on both scarce functions, so automation is sequenced behind it", "inOverlap": false, "draws": {"Operations": "heavy", "Technology": "heavy", "Sales/Client": "some"}},
+    {"id": "P2", "short": "Automation wave 2", "name": "Automation wave 2", "spend": 3.2, "claimed": 6.0, "claimedRatio": 1.9, "status": "At risk", "statusType": "at-risk", "owner": "Named", "dependency": "Process standardisation, product squads", "decision": "re-scope", "reason": "Automation fails on unstandardised processes", "condition": "Limited to already-standardised processes, staggered behind onboarding and the integrations; its benefit is haircut", "inOverlap": true, "draws": {"Operations": "heavy", "Technology": "heavy"}},
+    {"id": "P3", "short": "Quality and rework reset", "name": "Quality and rework reset", "spend": 1.1, "claimed": 3.0, "claimedRatio": 2.7, "status": "On track", "statusType": "on-track", "flag": "Self-reported; verify by day 30", "owner": "Named", "dependency": "Operations leader adoption", "decision": "continue", "reason": "Drives SLA, which protects renewals", "condition": "Its green status is self-reported; verify by day 30. It is one of three areas in the CFO's overlap", "inOverlap": true, "draws": {"Operations": "heavy"}},
+    {"id": "P4", "short": "Capability academy", "name": "Workforce capability academy", "spend": 1.4, "claimed": 2.5, "claimedRatio": 1.8, "status": "At risk", "statusType": "at-risk", "owner": "Named", "dependency": "HR capacity, manager release time", "decision": "re-scope", "reason": "HR and manager time are scarce", "condition": "Limited to critical roles and training for the new client's staff", "inOverlap": true, "draws": {"Operations": "some", "HR": "heavy"}},
+    {"id": "P5", "short": "Client profitability", "name": "Client profitability programme", "spend": 0.7, "claimed": 3.8, "claimedRatio": 5.4, "status": "Not started", "statusType": "not-started", "owner": "None (assumed, A7)", "dependency": "Finance data, account sponsorship", "decision": "start-small", "reason": "Highest claimed ratio (claimed 5.4x) and low spend", "condition": "Top accounts only; starts after the Finance baseline lands at day 30. Finance has 5 FTE against 9 demanded", "inOverlap": false, "draws": {"Finance": "heavy", "Sales/Client": "heavy"}},
+    {"id": "P6", "short": "New service launch", "name": "New service launch", "spend": 2.8, "claimed": 5.0, "claimedRatio": 1.8, "status": "At risk", "statusType": "at-risk", "owner": "Named", "dependency": "Commercial, legal, clinical, delivery readiness", "decision": "pause", "reason": "Competes for the same commercial, legal and clinical people as the $16M client and pays back after day 180", "condition": "Restart gate at day 90; state what is preserved and who is released; sunset rule if the gate is missed. $5.0M of claimed benefit leaves the 12-month view: deferred, not lost", "inOverlap": false, "draws": {"Operations": "some", "Technology": "some", "Sales/Client": "heavy"}},
+    {"id": "P7", "short": "Operating model redesign", "name": "Operating model redesign", "spend": 1.2, "claimed": 3.2, "claimedRatio": 2.7, "status": "Delayed", "statusType": "off-track", "owner": "None (assumed, A7)", "dependency": "Role clarity, leadership decisions", "decision": "stop", "reason": "Fewer than a quarter of redesigns succeed and 44% stall", "condition": "Decision rights and programme-owner authority move to the PMO with a named owner. $3.2M of claimed benefit leaves the 12-month view. Stopped on capacity, timing and success rates, not on return: its claimed 2.7x beats automation and the academy", "inOverlap": false, "draws": {"Operations": "some", "HR": "heavy"}, "evidence": ["E8"]}
+  ],
+  "newDemand": {"id": "P8", "name": "$16M client onboarding (new, not in the 79)", "draws": {"Operations": "heavy", "Technology": "heavy", "HR": "some", "Sales/Client": "some"}},
+  "redProgrammes": {"ids": ["P1", "P2", "P4", "P6", "P7"], "note": "The case's five red programmes: late, delayed or at risk"},
+  "functions": [
+    {"id": "Operations", "available": 16, "demanded": 27, "issue": "Business-as-usual escalations consume senior managers", "binding": true, "reliefFromPauseAndStop": "low"},
+    {"id": "Technology", "available": 14, "demanded": 23, "issue": "Three squads committed to client roadmap", "binding": true, "reliefFromPauseAndStop": "low"},
+    {"id": "Finance", "available": 5, "demanded": 9, "issue": "No common benefits baseline", "binding": false, "reliefFromPauseAndStop": "none"},
+    {"id": "HR", "available": 5, "demanded": 8, "issue": "Attrition and capability work compete for the same leaders", "binding": false, "reliefFromPauseAndStop": "high"},
+    {"id": "Sales/Client", "available": 7, "demanded": 12, "issue": "Commercial commitments made before readiness review", "binding": false, "reliefFromPauseAndStop": "high"}
+  ],
+  "capacity": {
+    "totalAvailable": 47,
+    "totalDemanded": 79,
+    "fteProxyPerMillion": {"value": 6.6, "basis": "79 FTE demanded divided by $12.0M of spend; a rough check only (A6)", "illustrative": true},
+    "squadSize": {"low": 4, "high": 5, "assumption": "A8"},
+    "notYetCounted": ["The $16M client", "The accelerated onboarding redesign", "The withdrawn Technology squad"],
+    "note": "FTE are not interchangeable across functions, so the mix matters more than the total. Real allocation data replaces the proxy in days 0 to 30."
+  },
+  "sequencingRules": [
+    "Technology squads serve onboarding redesign first, the new client's integrations second and automation third.",
+    "Operations senior managers serve quality and onboarding redesign first. The academy takes manager time only for critical roles.",
+    "Finance builds the benefits baseline in days 0 to 30. Client profitability starts after it.",
+    "Nobody's workload rises more than about 10% because of programme work, the test proposed by the DICE authors (HBR 2005)."
+  ],
+  "benefits": {
+    "unit": "12-month benefit, $M",
+    "steps": [
+      {"id": "B0", "label": "Claimed by programme teams", "type": "total", "value": 28.0, "spend": 12.0, "source": "X2"},
+      {"id": "B1", "label": "CFO's overlap across automation, the academy and quality", "type": "decrease", "value": -6.0, "source": "X5", "assumption": "A5"},
+      {"id": "B2", "label": "After the overlap", "type": "subtotal", "value": 22.0, "spend": 12.0},
+      {"id": "B3", "label": "New service launch paused (deferred, not lost)", "type": "decrease", "value": -5.0, "programme": "P6"},
+      {"id": "B4", "label": "Operating model redesign stopped", "type": "decrease", "value": -3.2, "programme": "P7"},
+      {"id": "B5", "label": "Continuing portfolio, still claimed", "type": "subtotal", "value": 13.8, "spend": 8.0}
+    ],
+    "planningRange": {"realisationLow": 0.37, "realisationHigh": 0.67, "display": "$5M to $9M", "basis": "Successful transformations captured 67% of maximum benefit, others 37% (McKinsey 2021). An analogy, not a standard haircut; re-scoping lowers it further", "illustrative": true, "evidence": "E2"},
+    "rangeOnFull22": {"display": "about $8M to $15M"},
+    "financeTests": ["Recurring", "Incremental", "Net of cost"],
+    "financeTestsDue": 30,
+    "roles": "Finance validates, a line benefit owner realises, the PMO tracks"
+  },
+  "criticalPath": {
+    "scarceResources": [
+      {"id": "R1", "name": "Technology squads", "orderOfCall": ["Onboarding redesign", "New client's two integrations", "Automation wave 2, standardised processes only"]},
+      {"id": "R2", "name": "Operations senior managers", "orderOfCall": ["Quality and rework reset", "Onboarding redesign", "Academy, critical roles only"]}
+    ],
+    "bufferWeeks": 4,
+    "bufferBasis": "Execution ends about four weeks late on average (E7)",
+    "dayNote": "Node days are phase positions for drawing; dates firm up when the plan is frozen at day 30",
+    "lanes": [
+      {"id": "L1", "name": "Revenue", "nodes": [
+        {"id": "N1", "label": "Decision rights and Finance baseline", "day": 30},
+        {"id": "N2", "label": "Onboarding redesign piloted on one or two smaller clients", "day": 60, "resources": ["R1", "R2"], "critical": true},
+        {"id": "N3", "label": "New-client pilot wave live", "day": 60},
+        {"id": "N4", "label": "Both integrations in test", "day": 90, "resources": ["R1"], "critical": true},
+        {"id": "N5", "label": "New client at full scope", "day": 120, "approx": true, "critical": true},
+        {"id": "N6", "label": "Revenue back to plan run-rate", "day": 180}
+      ]},
+      {"id": "L2", "name": "Margin", "nodes": [
+        {"id": "N7", "label": "Onboarding steps standardised", "day": 60, "resources": ["R1", "R2"]},
+        {"id": "N8", "label": "Automation live on the first standardised processes", "day": 90, "resources": ["R1"]},
+        {"id": "N9", "label": "Second automation process set live", "day": 150, "resources": ["R1"], "illustrative": true},
+        {"id": "N10", "label": "EBITDA exit run-rate certified by Finance", "day": 180}
+      ]},
+      {"id": "L3", "name": "Service level (parallel, no Technology squad)", "nodes": [
+        {"id": "N11", "label": "Quality status verified", "day": 30, "resources": ["R2"]},
+        {"id": "N12", "label": "SLA about 92%", "day": 60, "illustrative": true},
+        {"id": "N13", "label": "SLA about 94%", "day": 90, "illustrative": true},
+        {"id": "N14", "label": "SLA 96%; renewals protected", "day": 180}
+      ]}
+    ],
+    "edges": [["N1", "N2"], ["N2", "N3"], ["N2", "N4"], ["N4", "N5"], ["N5", "N6"], ["N2", "N7"], ["N7", "N8"], ["N4", "N8"], ["N8", "N9"], ["N9", "N10"], ["N1", "N11"], ["N11", "N12"], ["N12", "N13"], ["N13", "N14"]]
+  },
+  "roadmap": {
+    "phases": [
+      {"id": "PH1", "name": "Reset and decide", "from": 0, "to": 30},
+      {"id": "PH2", "name": "Pilot", "from": 31, "to": 60},
+      {"id": "PH3", "name": "First proof", "from": 61, "to": 90},
+      {"id": "PH4", "name": "Scale", "from": 91, "to": 180}
+    ],
+    "layers": ["Leading indicators", "Milestones", "Adoption", "Realised outcomes"],
+    "cells": {
+      "PH1": {
+        "Leading indicators": ["Owners named for 7 of 7 programmes", "Median decision turnaround under 10 days", "One RAID format in use"],
+        "Milestones": ["Pause and stop executed", "Baselines for all seven commitments", "Finance tests complete", "Quality status verified", "Plan frozen", "Contract counter-offer agreed"],
+        "Adoption": ["Weekly forum held four weeks of four, decisions logged", "Programme owners using the single RAID"],
+        "Realised outcomes": ["None expected", "SLA held at 90% or above"]
+      },
+      "PH2": {
+        "Leading indicators": ["Decision turnaround under 7 days", "Cycle time of redesigned onboarding steps", "Early-tenure exits"],
+        "Milestones": ["Redesigned onboarding piloted on one or two smaller clients", "New-client pilot wave live at day 60", "Academy cohort for critical roles starts", "Client profitability baseline for top accounts"],
+        "Adoption": ["Share of new starts on the redesigned onboarding process", "Manager release hours actually delivered"],
+        "Realised outcomes": ["SLA about 92%"]
+      },
+      "PH3": {
+        "Leading indicators": ["Integration test pass rate for the new client", "Forecast onboarding days for in-flight clients", "Rework rate"],
+        "Milestones": ["Both integrations in test", "Automation live on the first standardised processes", "First Finance-certified benefit", "Restart-gate review of the new service at day 90"],
+        "Adoption": ["Share of transactions on automated flows in standardised processes", "Top accounts with an agreed profitability action"],
+        "Realised outcomes": ["SLA about 94%", "First non-integration client onboarded in 90 days or less"]
+      },
+      "PH4": {
+        "Leading indicators": ["Quarterly attrition run-rate", "Forecast EBITDA run-rate", "Pipeline conversion"],
+        "Milestones": ["New client at full scope by about day 120", "Redesigned onboarding used for all new starts", "Second automation process set live"],
+        "Adoption": ["All non-integration onboardings on the new process", "Tech-enabled share rising on client-approved deployments"],
+        "Realised outcomes": ["SLA 96%", "Onboarding 75 days for non-integration starts", "EBITDA exit run-rate certified by Finance", "Trailing attrition down 2 to 3 points"]
+      }
+    },
+    "illustrativeNote": "Interim numbers are illustrative trajectories, replaced once baselines are taken in days 0 to 30.",
+    "judgedAtDay180": [
+      {"measure": "Client SLA", "on": "Realised outcome"},
+      {"measure": "Decision turnaround", "on": "Realised outcome"},
+      {"measure": "Onboarding days", "on": "Realised outcome for new non-integration starts; plan adherence for integration-dependent clients"},
+      {"measure": "EBITDA", "on": "Finance-certified exit run-rate, shown beside the reported margin"},
+      {"measure": "Revenue", "on": "Run-rate against plan, supported by the bridge"},
+      {"measure": "Attrition", "on": "Trailing improvement plus quarterly run-rate"},
+      {"measure": "Tech-enabled work", "on": "Adoption"},
+      {"measure": "Initiatives on time", "on": "Critical-path milestones met against the day-30 baseline"}
+    ],
+    "risks": [
+      "The pilot phase coincides with the proposed day-60 client start. If the $16M client is the first user of the redesigned onboarding process, risk concentrates on the largest new account, so the redesign is piloted on smaller clients first.",
+      "Name and share early wins, such as faster decisions and a verified quality result. Keep the metric set small: only 29% of tracked metrics are actively used (McKinsey)."
+    ]
+  },
+  "operatingSystem": {
+    "turnaround": {"metric": "Median decision turnaround", "today": "19 days", "day30": "Under 10 days", "day60": "Under 7 days"},
+    "rapid": [
+      {"type": "Start, stop, pause or re-scope a programme", "recommends": "PMO", "agree": "CFO", "decides": "BU Head"},
+      {"type": "Cross-function resource trade-off", "recommends": "PMO", "agree": "Function heads give input", "decides": "BU Head"},
+      {"type": "Scope, time or cost change within tolerance", "recommends": "Programme team", "agree": "", "decides": "Programme owner"},
+      {"type": "Benefit validation and counting", "recommends": "Line benefit owner", "agree": "", "decides": "CFO"},
+      {"type": "Technology squad allocation", "recommends": "PMO, from the agreed priority list", "agree": "", "decides": "CTO; escalates to the BU Head"},
+      {"type": "New commercial commitment on timeline or SLA", "recommends": "Sales", "agree": "COO and CTO, through a readiness review", "decides": "BU Head; CEO above a set deal size"}
+    ],
+    "cadence": [
+      {"forum": "Decisions forum, red programmes first", "frequency": "Weekly, 60 minutes", "every": "week", "who": "BU Head chairs; no more than seven deciders; CFO or delegate is a standing member", "purpose": "Decisions only; status is read beforehand"},
+      {"forum": "Pre-alignment", "frequency": "Weekly, about 60 minutes in total", "every": "week", "who": "BU Head with function heads, one to one", "purpose": "Settle trade-offs before the forum"},
+      {"forum": "CEO readout", "frequency": "Fortnightly, one page", "every": "fortnight", "who": "BU Head to CEO", "purpose": "Same Finance-validated numbers as the forum"},
+      {"forum": "Steering committee", "frequency": "Monthly", "every": "month", "who": "Executive team", "purpose": "Portfolio changes and validated benefits, not status"},
+      {"forum": "Programme reviews", "frequency": "Weekly", "every": "week", "who": "Programme owners", "purpose": "Delivery; the BU Head does not attend"}
+    ],
+    "buHeadHours": {
+      "available": 4,
+      "split": [{"use": "Decisions forum", "hours": 1}, {"use": "Pre-alignment one-to-ones", "hours": 1}, {"use": "Exceptions, such as the client decision", "hours": 2}],
+      "perProgramme": "About 0.6 hours a week each across seven programmes",
+      "sponsorBenchmark": "About 13 hours a week per project for sponsors (E11)"
+    },
+    "tripwires": [
+      {"id": "T1", "dimension": "Time", "trigger": "Forecast slip of more than 2 weeks on a critical-path milestone"},
+      {"id": "T2", "dimension": "Decision", "trigger": "Any decision pending more than 5 working days"},
+      {"id": "T3", "dimension": "Cost", "trigger": "Forecast overrun of more than 10% of approved spend"},
+      {"id": "T4", "dimension": "Benefit", "trigger": "Finance-validated forecast falls more than 10%"},
+      {"id": "T5", "dimension": "Scope", "trigger": "Any change that adds demand on Technology or Operations managers"},
+      {"id": "T6", "dimension": "Client", "trigger": "An existing top client below contracted service level for two consecutive weeks"}
+    ],
+    "tripwireNote": "Escalation is on forecast breach, not after the miss. The thresholds are design targets, not industry norms.",
+    "elements": [
+      {"name": "Integrated plan", "design": "One plan, about four critical-path milestones per programme, baseline frozen at day 30, four weeks of buffer"},
+      {"name": "RAID", "design": "One log in one format; every item has an owner, a date and a trigger; reviewed weekly; aged items escalate automatically"},
+      {"name": "Benefits validation", "design": "Finance validates, a line benefit owner realises, the PMO tracks"},
+      {"name": "Benefit counting rules", "design": "Recurring or one-time; incremental to the baseline; net of cost; an overlapping benefit is assigned to one programme only"},
+      {"name": "Change control", "design": "A decision log; disagree and commit; a decision reopens only on material new information; re-baselining only through change control"},
+      {"name": "PMO mandate", "design": "Track, challenge and report, with the right to challenge valuations and owners upward as well as downward"}
+    ],
+    "benefitGates": ["Identified", "Finance-approved", "Execution complete", "Visible in the P&L"],
+    "fromTo": [
+      {"element": "Executive steering committee", "today": "Monthly; agenda dominated by status reporting", "designed": "Monthly, for portfolio changes and validated benefits; decisions move to a weekly forum"},
+      {"element": "Programme owners", "today": "Named for 5 of 7 programmes; authority unclear", "designed": "One accountable owner per programme, deciding within stated limits"},
+      {"element": "RAID log", "today": "Different formats; risks escalated late", "designed": "One log in one format; escalation on forecast breach"},
+      {"element": "Benefits tracking", "today": "Programme teams self-report; no Finance sign-off", "designed": "Finance validates; line owners realise; the PMO tracks"},
+      {"element": "Decision turnaround", "today": "Median 19 days; decisions often reopened", "designed": "Median under 7 days; decision log; disagree and commit"},
+      {"element": "BU Head availability", "today": "4 hours per week for portfolio decisions", "designed": "The 4 hours go to the forum, pre-alignment and exceptions"}
+    ],
+    "raidSample": {
+      "note": "Sample entries drawn from the case",
+      "items": [
+        {"type": "Risk", "item": "The pilot phase coincides with the proposed day-60 client start", "owner": "PMO", "trigger": "Pilot scope not agreed by day 30"},
+        {"type": "Assumption", "item": "The competitor's 75-day start is an unverified claim relayed by Sales", "owner": "Sales", "trigger": "Client confirms what the 75 days cover"},
+        {"type": "Issue", "item": "One product squad withdrawn for a client incident", "owner": "CTO", "trigger": "Priority order not agreed within 5 working days"},
+        {"type": "Dependency", "item": "Both integrations need at least 90 days", "owner": "CTO", "trigger": "Forecast slip of more than 2 weeks"}
+      ]
+    }
+  },
+  "contract": {
+    "annualValue": 16000000,
+    "fte": 45,
+    "clientAsk": {"startDay": 60, "sla": "99% from day one", "slaNote": "Undefined: coding accuracy, turnaround, availability or collections? (A3)"},
+    "needs": ["Two technology integrations", "45 trained FTEs", "A new clinical workflow"],
+    "positions": [
+      {"party": "Client", "position": "Start in 60 days, 99% SLA from day one", "day": 60},
+      {"party": "Sales", "position": "A competitor can start in 75 days", "day": 75, "unverified": true},
+      {"party": "Technology", "position": "Integrations take at least 90 days", "day": 90, "minimum": true},
+      {"party": "Operations", "position": "100 to 120 days for safe onboarding", "dayFrom": 100, "dayTo": 120}
+    ],
+    "offerDays": {"pilot": 60, "internalTargetFrom": 100, "internalTargetTo": 110, "contractualFullScope": 120},
+    "simulator": {"min": 60, "max": 150, "default": 120},
+    "askFirst": [
+      "What drives the 60 days: a contract expiry, a system cut-over, or a negotiating position?",
+      "99% of what: coding accuracy, turnaround, availability or collections?",
+      "What scope and service level does the competitor's 75 days cover?"
+    ],
+    "options": [
+      {"id": "K1", "name": "Accept 60 days and 99% from day one", "revenueTiming": "Full $16M run-rate from day 60 if it works", "exposure": "Below every non-marketing timeline benchmark. Credits, holdbacks and possible termination. Liability of roughly $24M to $48M at typical caps. Staff and Technology time pulled from existing clients while SLA is 90%", "verdict": "Reject"},
+      {"id": "K2", "name": "Phased: pilot wave at day 60, full scope by about day 120, baselined SLA", "revenueTiming": "Defers part of $1.8M to $2.6M", "exposure": "The pilot needs redeployed staff and manual workarounds. Scope must be explicit so nobody hears 'onboarded in 60 days'", "verdict": "Recommend", "recommended": true},
+      {"id": "K3", "name": "Single go-live at about day 120 with commercial concessions", "revenueTiming": "Defers about $2.6M", "exposure": "Higher chance of losing to the 75-day claim. Lowest delivery risk", "verdict": "Fallback if the client rejects a pilot"},
+      {"id": "K4", "name": "Decline", "revenueTiming": "Loses $16M a year", "exposure": "The revenue gap stays. No delivery risk", "verdict": "Only if the client insists on full scope, 99% and uncapped remedies at day 60"}
+    ],
+    "offer": [
+      {"term": "Day 60", "proposal": "A controlled pilot wave on the client's existing systems, for named services at a stated volume, staffed by redeployed trained people, measured against the client's pre-start baseline"},
+      {"term": "Not live at day 60", "proposal": "The two integrations and the new clinical workflow"},
+      {"term": "Day 120", "proposal": "Contractual full scope, with an incentive for early delivery. Day 100 to 110 stays an internal target"},
+      {"term": "Service levels", "proposal": "Baselined during an initial period. Critical and key service levels separated. Credits capped near 10% of monthly fees, with earn-back. Termination only for repeated misses"},
+      {"term": "Client dependencies", "proposal": "Excused events and day-for-day relief where the client's own security review, access provisioning or data delivery is late"},
+      {"term": "Fallback", "proposal": "If a readiness gate is missed, the pilot continues at pilot volume and the full-scope date moves by the days attributable to client dependencies"},
+      {"term": "Walk-away", "proposal": "Full scope, 99% and uncapped remedies at day 60", "critical": true},
+      {"term": "Line for Sales", "proposal": "First services at day 60 against a competitor's claimed 75-day start; full scope at day 120"}
+    ],
+    "liabilityCapMonths": {"low": 18, "high": 36, "evidence": "E12"},
+    "hiringPacePerWeek": {"low": 2, "high": 3, "weeksFor45": "15 to 22", "evidence": "E13"},
+    "whyDatesMove": [
+      {"text": "Technology's minimum is 90 days, so a day 100 to 110 full-scope date leaves only 10 to 20 days for testing.", "evidence": []},
+      {"text": "Cure rights are generally not given for a missed critical transition milestone, so contingency belongs in the original date.", "evidence": ["E17"]},
+      {"text": "At two to three new hires trained a week, 45 new people would take 15 to 22 weeks, so a day-60 start depends on redeployed staff.", "evidence": ["E13"]},
+      {"text": "The COO will not release 45 FTE until onboarding is redesigned, so release is staged against redesign milestones and the pilot is sized to what can be staffed without pulling people from accounts below their service level.", "evidence": ["X5"]}
+    ],
+    "failedStarts": ["E14", "E15"],
+    "precedent": "E16"
+  },
+  "decisions": [
+    {"id": "D1", "short": "Pause the new service launch", "deciderShort": "BU Head", "title": "Pause the new service launch, with a restart gate at day 90", "decider": "BU Head", "consequence": "Commercial, legal and clinical staff stay split between the launch and the $16M client", "affects": ["C1", "C5"], "programmes": ["P6"]},
+    {"id": "D2", "short": "Stop the operating model redesign", "deciderShort": "BU Head", "title": "Stop the operating model redesign as a programme; move decision rights to the PMO", "decider": "BU Head", "consequence": "A stalled programme keeps consuming leadership time while decisions still take 19 days", "affects": ["C7"], "programmes": ["P7"]},
+    {"id": "D3", "short": "Name owners for two unowned programmes", "deciderShort": "BU Head", "title": "Name one accountable owner for each of the two unowned programmes", "decider": "BU Head", "consequence": "Two programmes continue with nobody able to commit resources", "affects": ["C7", "C2"], "programmes": ["P5", "P7"], "assumption": "A7"},
+    {"id": "D4", "short": "Make the CFO the benefits validator", "deciderShort": "BU Head, with the CFO", "title": "Make the CFO the validator of benefits and name a line owner for each benefit", "decider": "BU Head, with the CFO", "consequence": "The $28M figure stays in circulation and savings keep missing the P&L", "affects": ["C2"], "programmes": []},
+    {"id": "D5", "short": "Fix the Technology priority order", "deciderShort": "CTO; escalates to the CEO", "title": "Fix the Technology priority order: onboarding redesign, new-client integrations, then automation", "decider": "CTO; BU Head escalates to the CEO if not agreed", "consequence": "The withdrawn squad is absorbed silently and every programme slips together", "affects": ["C5", "C1", "C6"], "programmes": ["P1", "P2"]},
+    {"id": "D6", "short": "Approve the contract counter-offer", "deciderShort": "CEO, on the BU Head's advice", "title": "Approve the contract counter-offer: pilot at day 60, full scope at about day 120", "decider": "CEO, on the BU Head's recommendation", "consequence": "Sales keeps a promise of 60 days that Operations and Technology have both said they cannot meet", "affects": ["C1", "C3", "C5"], "programmes": []}
+  ],
+  "stakeholders": [
+    {"role": "BU Head", "wants": "A visible turnaround with four hours a week", "offered": "Six decisions today, then a weekly forum that brings only cross-functional trade-offs", "asked": "Chair the forum, hold decisions once made, own the portfolio and the critical-path programmes", "decides": ["D1", "D2", "D3", "D4"]},
+    {"role": "CEO", "wants": "Accountability for red programmes and a 60-day client start", "offered": "One named owner per programme, a weekly red review chaired by the BU Head, a fortnightly one-page readout, and first services live at day 60", "asked": "Accept full scope at about day 120 and an exit run-rate for EBITDA", "decides": ["D6"]},
+    {"role": "COO", "wants": "No commitment of 45 FTE before onboarding works", "offered": "Onboarding redesign goes first; staff release is staged against its milestones; SLA is protected first", "asked": "Release a pilot team by day 60 and name line owners for operational benefits", "decides": []},
+    {"role": "CTO", "wants": "Freedom to handle the client incident", "offered": "A single numbered priority list for Technology, and automation wave 2 moved later", "asked": "Hold the squads for onboarding redesign and the new client's integrations", "decides": ["D5"]},
+    {"role": "CFO", "wants": "Benefits that are real and reach the P&L", "offered": "The role of validator for every benefit, a standing seat in the forum, and the $28M figure retired", "asked": "Complete the three benefit tests by day 30 and certify the EBITDA run-rate", "decides": ["D4"]},
+    {"role": "HR", "wants": "An attrition commitment it can meet", "offered": "A 2 to 3 point trailing target and an academy scoped to critical roles", "asked": "Report critical-role and early-tenure exits monthly and train the new client's staff", "decides": []},
+    {"role": "Sales", "wants": "To win the $16M client against a 75-day competitor", "offered": "A phased offer with first services at day 60", "asked": "A readiness review with the COO and CTO before any future timeline or SLA commitment", "decides": []}
+  ],
+  "ceoReframe": {
+    "line": "The CEO's instinct is right and the mechanism is wrong.",
+    "reply": "We agree with visible accountability. The BU Head is the single accountable executive for the portfolio and for the two or three critical-path programmes, and chairs a weekly red-programme review. Every other red programme has one named leader with a stated time commitment. You receive a fortnightly one-page readout on the same Finance-validated numbers.",
+    "redProgrammes": 5,
+    "hoursPerProject": 13,
+    "hoursAvailable": 4,
+    "evidence": "E11"
+  },
+  "readinessReview": {"items": ["Integrations", "Staffing", "Client dependencies"], "signedBy": "COO and CTO, before a date goes to a client"},
+  "riskRadar": [
+    {"id": "RR1", "flag": "Quality's on-track status is self-reported", "why": "The green status sits in a portfolio with no trusted view; verify it by day 30 before it underwrites the 96% SLA", "sources": ["P3", "C3"]},
+    {"id": "RR2", "flag": "The pilot phase coincides with the proposed day-60 client start", "why": "If the $16M client is the first user of the redesigned onboarding process, risk concentrates on the largest new account; pilot on smaller clients first", "sources": ["N2", "N3"]},
+    {"id": "RR3", "flag": "Technology falls to 9 to 10 FTE after the squad withdrawal", "why": "Against 23 demanded; hold the priority order of onboarding redesign, integrations, then automation", "sources": ["X5", "D5", "A8"]}
+  ],
+  "inject": {
+    "shocks": [
+      {"id": "S1", "from": "CFO", "event": "$6M of the $28M overlaps across automation, workforce redesign and quality", "changes": "Benefits fall to at most $22M claimed, and to about $13.8M for the continuing portfolio", "response": "Retire the $28M figure. The CFO validates every benefit. State the planning range beneath the ceiling", "kpi": {"claimed": "$22.0M"}},
+      {"id": "S2", "from": "CTO", "event": "One product squad withdrawn for a client incident", "changes": "Technology falls from 14 to about 9 or 10 FTE, against 23 demanded", "response": "One numbered priority list: onboarding redesign, new-client integrations, automation. Automation wave 2 moves later", "kpi": {"technology": "9 to 10 FTE"}, "trips": ["T5"]},
+      {"id": "S3", "from": "COO", "event": "Refuses to commit 45 FTEs until onboarding is redesigned", "changes": "Confirms onboarding redesign as the critical path for the $16M client", "response": "Treat it as a design constraint. Stage the release of staff against redesign milestones", "kpi": {"release": "Staged against redesign milestones"}},
+      {"id": "S4", "from": "CEO", "event": "Asks for a 60-day start and wants the BU Head to own every red programme personally", "changes": "Technology's 90-day minimum is now harder to meet, not easier; five red programmes sit on four hours a week", "response": "First services at day 60, full scope at about day 120, saying plainly what is not live at day 60. One accountable owner per programme, a weekly red review and a fortnightly readout", "kpi": {"contract": "Pilot day 60, full scope about day 120", "ownership": "One owner each, weekly red review"}}
+    ],
+    "kpiStart": {"claimed": "$28.0M", "technology": "14 FTE", "release": "Refused until redesign", "contract": "60 days, 99% from day one", "ownership": "BU Head owns every red programme"},
+    "privateQuestion": "What should be stopped?",
+    "answer": "Two things, and re-sequence a third. Pause the new service launch. Stop the operating model redesign as a programme. Move automation behind onboarding.",
+    "kpiAfterAnswer": {"claimed": "$13.8M"},
+    "costs": [
+      {"choice": "Pause the new service launch", "consequence": "$5.0M of claimed benefit and its revenue leave the 12-month view. A restart gate at day 90 protects the work done"},
+      {"choice": "Stop the operating model redesign as a programme", "consequence": "$3.2M of claimed benefit leaves the view. Role clarity is delivered through decision rights owned by the PMO"},
+      {"choice": "Move automation wave 2 later", "consequence": "The EBITDA exit run-rate and the 34% tech-enabled target both arrive later"},
+      {"choice": "Full scope for the new client at about day 120", "consequence": "$1.8M to $2.6M of first-year revenue is deferred, and the competitor's claim has to be tested"}
+    ],
+    "script": [
+      {"minute": 1, "title": "The answer", "text": "Stop two things and re-sequence a third. Pause the new service launch. Stop the operating model redesign as a programme. Move automation behind onboarding."},
+      {"minute": 2, "title": "Why", "text": "Every function is 60% to 80% over-demanded and Technology has just lost a squad. Technology and Operations managers are the constraint, and these choices free them for onboarding and the new client."},
+      {"minute": 3, "title": "The money", "text": "The $28M is gone. After the CFO's overlap and these stops, the continuing portfolio claims about $13.8M on $8.0M of spend, unvalidated until day 30."},
+      {"minute": 4, "title": "The client and the CEO", "text": "Offer first services at day 60 and full scope at about day 120. Agree with the CEO on accountability and propose one owner per programme with a weekly red review."},
+      {"minute": 5, "title": "The decisions", "text": "Six decisions today, each with a decider. The sixth belongs to the CEO and the fifth to the CTO."}
+    ]
+  },
+  "tour": [
+    {"screen": "answer", "spotlight": ["decisions-panel", "outcome-tiles"], "points": ["None of the seven commitments is safe as written: protect SLA, onboarding and EBITDA, and renegotiate the terms of five.", "Six decisions today, each with a named decider."]},
+    {"screen": "commitments", "spotlight": ["commitment-ledger", "attrition-calculator"], "points": ["SLA and revenue hold with conditions; five commitments get new terms.", "Attrition shows why: 19% by month six needs about 13% annualised from month one."]},
+    {"screen": "portfolio", "spotlight": ["capacity", "draws-heatmap"], "points": ["79 FTE demanded against 47; Operations and Technology are the binding gaps.", "Pause the new service launch, stop the operating model redesign, re-scope automation and the academy."]},
+    {"screen": "roadmap", "spotlight": ["critical-path"], "points": ["Technology squads serve onboarding redesign, then the integrations, then automation.", "Four phases, each judged on four separate layers so activity is never reported as outcome."]},
+    {"screen": "operating-system", "spotlight": ["rapid", "tripwires"], "points": ["A weekly 60-minute decisions forum replaces the monthly status meeting.", "Escalation on forecast breach; Finance validates every benefit."]},
+    {"screen": "deal", "spotlight": ["readiness-timeline", "options"], "points": ["Technology needs at least 90 days and Operations 100 to 120.", "Pilot at day 60, full scope at about day 120; walk away only from full scope, 99% and uncapped remedies at day 60."]},
+    {"screen": "stakeholders", "spotlight": ["influence-map", "ceo-reframe"], "points": ["One trade per executive, settled before the forum.", "Owning five red programmes would take about 65 hours a week against 4, so the CEO's ask is reframed, not refused."]},
+    {"screen": "stress-test", "spotlight": ["inject", "waterfall"], "points": ["$28.0M claimed becomes about $13.8M for the continuing portfolio, unvalidated until day 30.", "What is stopped, and what each stop costs."]}
+  ],
+  "assumptions": [
+    {"id": "A1", "text": "The 25% attrition is a trailing-12-month voluntary rate", "why": "It is the most common reporting basis among listed peers", "ifWrong": "On a quarterly annualised basis, 19% by month six becomes reachable", "askPanel": true},
+    {"id": "A2", "text": "The $16M contract is priced on collections or outcomes, not per FTE", "why": "$16M on 45 FTE is about $355K per FTE; listed peers earn roughly $17K to $30K of revenue per employee", "ifWrong": "Under FTE pricing the scope must be far larger than 45 people", "askPanel": true},
+    {"id": "A3", "text": "'99% SLA' is undefined", "why": "The evidenced contract standard for coding accuracy is 95%; 99%-type targets usually describe system availability", "ifWrong": "If it means human-process accuracy from day one, the ask is outside normal contract terms", "askPanel": true},
+    {"id": "A4", "text": "The competitor's 75 days is an unverified claim relayed by Sales", "why": "Its scope and service level are not stated", "ifWrong": "If it covers full scope at 99%, the pilot offer needs a stronger commercial term", "askPanel": true},
+    {"id": "A5", "text": "The CFO's $6M overlap sits inside automation, the academy and quality", "why": "'Workforce redesign' matches no programme title; the academy is the closest", "ifWrong": "If part sits in the operating model redesign, the continuing portfolio claims up to $17.0M, not $13.8M"},
+    {"id": "A6", "text": "Programme FTE demand is proportional to spend, about 6.6 FTE per $1M", "why": "Exhibit 3 gives demand by function, not by programme", "ifWrong": "Used only as a rough check; real allocation data replaces it in days 0 to 30"},
+    {"id": "A7", "text": "The two programmes without owners are client profitability and the operating model redesign", "why": "One has not started and the other waits on leadership decisions", "ifWrong": "The owner-naming decision applies to whichever two are unowned"},
+    {"id": "A8", "text": "A product squad is four to five people", "why": "Technology has 14 programme FTE and at least three squads", "ifWrong": "Technology's available FTE after the withdrawal moves away from the 9 to 10 used here"}
+  ],
+  "evidence": [
+    {"id": "X1", "group": "Case brief", "claim": "Exhibit 1: the seven six-month commitments", "source": "IKS Health case study brief"},
+    {"id": "X2", "group": "Case brief", "claim": "Exhibit 2: the seven programmes with spend, claimed benefit and status", "source": "IKS Health case study brief"},
+    {"id": "X3", "group": "Case brief", "claim": "Exhibit 3: capacity by function and governance today", "source": "IKS Health case study brief"},
+    {"id": "X4", "group": "Case brief", "claim": "Exhibit 4: the conditional $16M contract and each party's position", "source": "IKS Health case study brief"},
+    {"id": "X5", "group": "Case brief", "claim": "Live inject: four shocks at the steering committee and the BU Head's private question", "source": "IKS Health case study brief"},
+    {"id": "E1", "group": "Margin and benefits", "claim": "TruBridge's adjusted EBITDA margin moved from about 16.3% to 19.8% over one full year", "source": "TruBridge FY2025 results", "url": "https://trubridge.com/resources/trubridge-announces-fourth-quarter-and-full-year-2025-results"},
+    {"id": "E2", "group": "Margin and benefits", "claim": "Successful transformations captured 67% of maximum benefit and others 37%; value arrives over 12 to 18 months", "source": "McKinsey, successful transformations (2021)", "url": "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/successful-transformations"},
+    {"id": "E3", "group": "Attrition", "claim": "Firstsource cut trailing attrition about 12 points over eight quarters", "source": "Firstsource Q2 FY26 results", "url": "https://www.firstsource.com/newsroom/press-releases/firstsource-solutions-reports-second-quarter-fiscal-2026-results"},
+    {"id": "E4", "group": "Attrition", "claim": "Peer attrition: Sagility 27% to 29%, Firstsource 28%, eClerx 20%, WNS about 35%; definitions differ", "source": "Sagility BRSR and eClerx call", "url": "https://nsearchives.nseindia.com/corporate/SAGILITY_27072026151402_IntimationBRSRsigned.pdf"},
+    {"id": "E5", "group": "Onboarding and contracts", "claim": "Nearly 80% of outsourcing transitions are planned at four to six months (2023, not healthcare-specific)", "source": "ISG", "url": "https://isg-one.com/articles/index-insider-will-technology-accelerate-outsourcing-transitions"},
+    {"id": "E6", "group": "Margin and benefits", "claim": "Only 15% of revenue-cycle AI adopters report positive ROI", "source": "HFMA poll", "url": "https://hfma.org/technology/most-healthcare-organizations-are-adopting-ai-in-the-revenue-cycle-hfma-poll"},
+    {"id": "E7", "group": "Governance", "claim": "56% of initiatives in real transformations miss their date by more than a week; execution ends about four weeks late on average", "source": "McKinsey, keeping transformations on target (2017)", "url": "https://www.mckinsey.com/capabilities/rts/our-insights/keeping-transformations-on-target"},
+    {"id": "E8", "group": "Governance", "claim": "Fewer than a quarter of organisational redesigns succeed and 44% stall", "source": "McKinsey, getting organizational redesign right (2015)", "url": "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/getting-organizational-redesign-right"},
+    {"id": "E9", "group": "Margin and benefits", "claim": "New deals at peers start contributing one to three quarters after signing", "source": "WNS Q1 FY26 call transcript", "url": "https://ng.investing.com/news/transcripts/earnings-call-transcript-wns-holdings-q1-2026-beats-eps-and-revenue-forecasts-93CH-2069928"},
+    {"id": "E10", "group": "Onboarding and contracts", "claim": "Pediatrix cited service levels when it ended its R1 contract", "source": "HCI Innovation Group", "url": "https://www.hcinnovationgroup.com/finance-revenue-cycle/article/53097036/pediatrix-execs-move-on-from-r1-see-24-as-year-of-stabilization"},
+    {"id": "E11", "group": "Governance", "claim": "Engaged sponsorship is the top driver of project success; sponsors carry about three projects at about 13 hours a week each", "source": "PMI Pulse, executive sponsor engagement (2014)", "url": "https://mail.mosaicprojects.com.au/PDF-Gen/PMI-Pulse-Executive-Sponsor-Engagement.pdf"},
+    {"id": "E12", "group": "Onboarding and contracts", "claim": "Typical liability caps in US outsourcing contracts run 18 to 36 months of charges", "source": "Chambers, technology and outsourcing 2025", "url": "https://gpg-pdf.chambers.com/technology-and-outsourcing-2025/100/"},
+    {"id": "E13", "group": "Onboarding and contracts", "claim": "Two to three new hires trained a week, the pace IKS published for one coding client", "source": "IKS Health client case study", "url": "https://ikshealth.com/wp-content/uploads/2025/04/Scaling-medical-coding-excellence-for-one-of-the-midwests-largest-health-systems.pdf"},
+    {"id": "E14", "group": "Onboarding and contracts", "claim": "Pediatrix and R1: about $15M of EBITDA damage a year, then termination in December 2023", "source": "HCI Innovation Group", "url": "https://hcinnovationgroup.com/finance-revenue-cycle/article/21296329/pediatrix-team-expects-15m-more-in-rcm-transition-losses"},
+    {"id": "E15", "group": "Onboarding and contracts", "claim": "Glens Falls Hospital: about $38M of 2017 losses after a billing-system conversion", "source": "Becker's Hospital Review", "url": "https://www.beckershospitalreview.com/finance/new-york-hospital-unable-to-collect-38m-due-to-billing-system-problems/"},
+    {"id": "E16", "group": "Onboarding and contracts", "claim": "R1's 2021 agreement with Mednax had a phased start, a non-binding implementation plan and fees tied to cash collections", "source": "Contract copy on Justia", "url": "https://contracts.justia.com/companies/mednax-inc-868/contract/193092"},
+    {"id": "E17", "group": "Onboarding and contracts", "claim": "Cure rights are generally not given for a missed critical transition milestone", "source": "LexisNexis practice note", "url": "https://lexisnexis.com/supp/largelaw/no-index/coronavirus/commercial-transactions/commercial-transactions-outsourcing-master-services-agreement-drafting.pdf"},
+    {"id": "E18", "group": "Governance", "claim": "RAPID gives each decision one Recommender and one Decider, with Agree roles used sparingly", "source": "Bain, RAPID", "url": "https://bain.com/insights/rapid-decision-making"},
+    {"id": "E19", "group": "Governance", "claim": "Transformation offices run weekly 60 to 90 minute action meetings with Finance present", "source": "McKinsey, the role of the transformation office (2016)", "url": "https://www.mckinsey.com/capabilities/rts/our-insights/the-role-of-the-transformation-office"},
+    {"id": "E20", "group": "Governance", "claim": "A dedicated transformation lead is linked to 24% more of planned value", "source": "Bain (2024)", "url": "https://bain.com/about/media-center/press-releases/2024/88-of-business-transformations-fail-to-achieve-their-original-ambitions-those-that-succeed-avoid-overloading-top-talent/"},
+    {"id": "E21", "group": "Company context", "claim": "IKS's FY30 'true north' is EBITDA of about ₹3,000 crore (about US$320M): an EBITDA target, not revenue", "source": "IKS Q2 FY27 investor presentation", "url": "https://nsearchives.nseindia.com/corporate/IKS2006_05112026222358_20261105InvestorPresentationSEupload.pdf"},
+    {"id": "E22", "group": "Company context", "claim": "IKS completed the TruBridge acquisition on 9 July 2026 at an enterprise value of about US$557M", "source": "Becker's Hospital Review", "url": "https://www.beckershospitalreview.com/finance/revenue-cycle-management/iks-health-completes-557m-trubridge-acquisition/"},
+    {"id": "E23", "group": "Company context", "claim": "Q2 FY27 (July to September 2026): revenue ₹1,592.5 crore, up 103.9%, EBITDA margin 27.7%, with TruBridge consolidated for 82 days", "source": "IKS Q2 FY27 press release", "url": "https://nsearchives.nseindia.com/corporate/IKS2006_05112026221504_20261105PressReleaseSEUpload.pdf"}
+  ],
+  "claimGuard": [
+    {"id": "G1", "avoid": "The cuts free about 35 FTE against a 32 FTE gap", "match": ["35 fte", "free 35", "frees 35", "35 people"], "sayInstead": "The pause and the stop free about 26 FTE, mostly Sales/Client and HR time. Every function is 60% to 80% over-demanded and FTE are not interchangeable, so work is sequenced through Technology and Operations."},
+    {"id": "G2", "avoid": "Benefits fall to at most $22M", "match": ["at most $22", "benefits are $22", "benefits fall to $22"], "sayInstead": "At most $22M claimed; about $13.8M for the continuing portfolio; unvalidated until Finance completes three tests by day 30."},
+    {"id": "G3", "avoid": "Go live at day 60, full scope at day 100 to 110", "match": ["go live at day 60", "go-live at day 60", "full scope at day 100"], "sayInstead": "A controlled pilot wave at day 60; contractual full scope at about day 120 with an early-delivery incentive."},
+    {"id": "G4", "avoid": "Our offer beats the competitor's 75 days", "match": ["beats the competitor", "beat the competitor", "faster than the competitor"], "sayInstead": "First services at day 60 against a competitor's claimed 75-day start; ask the client what those 75 days include."},
+    {"id": "G5", "avoid": "Revenue back to plan is doable", "match": ["revenue is doable", "back to plan is doable", "revenue will recover"], "sayInstead": "Back to plan run-rate by day 180, with the bridge attached; otherwise renegotiate."},
+    {"id": "G6", "avoid": "SLA is the most achievable because quality is on track", "match": ["because quality is on track", "sla is the most achievable", "sla is easy"], "sayInstead": "SLA is protected first because clients terminate on repeated misses; the quality status is verified by day 30."},
+    {"id": "G7", "avoid": "Attrition cannot fall to 19% in six months", "match": ["attrition cannot", "attrition can't", "impossible to hit 19"], "sayInstead": "On a trailing-12-month basis it needs about 13% annualised from month one; commit to a 2 to 3 point improvement."},
+    {"id": "G8", "avoid": "Client profitability returns 5.4x", "match": ["returns 5.4", "5.4x return", "delivers 5.4"], "sayInstead": "Claimed 5.4x, not yet verified by Finance."},
+    {"id": "G9", "avoid": "Push back on the CEO", "match": ["push back on the ceo", "refuse the ceo", "say no to the ceo"], "sayInstead": "Reframe: one owner per programme, a weekly red review chaired by the BU Head, and a fortnightly readout."}
+  ],
+  "copilot": {
+    "suggested": [
+      {"q": "What should we stop, and what does it cost?", "answer": "Q1"},
+      {"q": "Why is this a constraint problem?", "answer": "Q2"},
+      {"q": "What are the benefits really worth?", "answer": "Q3"},
+      {"q": "Can attrition reach 19% in six months?", "answer": "Q4"},
+      {"q": "Should we accept the 60-day start?", "answer": "Q5"},
+      {"q": "Draft the fortnightly CEO readout", "answer": "Q7"}
+    ],
+    "whatIfs": [
+      {"id": "W1", "pattern": "full[- ]?scope\\D{0,20}(\\d{2,3})", "tool": "getDeferredRevenue", "param": "fullScopeDay", "template": "Full scope at day {{fullScopeDay}} defers about {{deferred}} of first-year revenue: {{daysLate}} days at about $44,000 a day. {{flagText}}", "trust": "Calculated", "sources": ["X4", "K2"]},
+      {"id": "W2", "pattern": "(?:attrition|run[- ]?rate)\\D{0,20}(\\d{1,2}(?:\\.\\d)?)\\s?%", "tool": "getTrailingAttrition", "param": "runRate", "template": "A {{runRate}}% annualised run-rate from month one gives a trailing-12-month rate of {{ttm}}% at month six, against the 19% asked. {{verdict}}", "trust": "Calculated", "sources": ["C4", "A1"]},
+      {"id": "W3", "pattern": "realis(?:e|ation)\\D{0,20}(\\d{1,3})\\s?%", "tool": "getBenefits", "param": "realisation", "template": "At {{realisation}}% realisation, the continuing portfolio's $13.8M claimed would plan at about {{planned}}. Illustrative: Finance has not validated any of it yet.", "trust": "Calculated", "sources": ["B5", "E2"]},
+      {"id": "W4", "pattern": "(?:another|second|two|2)\\s+squads?", "tool": "getCapacity", "param": "squadsWithdrawn", "value": 2, "template": "With two squads withdrawn, Technology would have about {{techLow}} to {{techHigh}} FTE against 23 demanded. Onboarding redesign keeps first call, then the integrations; automation waits. The change trips T5, so it goes to the weekly forum, and to the CEO if the CTO and BU Head disagree on the order.", "trust": "Calculated", "sources": ["A8", "D5", "T5"]}
+    ],
+    "demoAnswers": [
+      {"id": "Q1", "intent": ["stop", "cut", "pause", "kill", "drop"], "trust": "From the recommendation", "answer": "Two things, and re-sequence a third: pause the new service launch, stop the operating model redesign as a programme, and move automation wave 2 behind onboarding and the integrations.\n- The pause defers $5.0M of claimed benefit; the stop removes $3.2M.\n- Moving automation later delays the EBITDA exit run-rate and the 34% tech-enabled target.\n- Decision rights move to the PMO, so role clarity still lands.", "sources": ["P6", "P7", "P2", "D1", "D2"], "tools": []},
+      {"id": "Q2", "intent": ["constraint", "bottleneck", "prioritisation", "prioritization", "scarce"], "trust": "Calculated", "answer": "Two inputs set the pace: Technology squads and Operations senior managers.\n- Every function is 60% to 80% over-demanded: {{capacity.demanded}} FTE demanded against {{capacity.available}} available.\n- The binding gaps are Operations ({{capacity.opsGap}}) and Technology ({{capacity.techGap}}), and Technology falls to about 9 or 10 FTE after the squad withdrawal.\n- So work is sequenced through them: onboarding redesign, then the new client's integrations, then automation.", "sources": ["X3", "A8", "D5"], "tools": [{"tool": "getCapacity", "input": {"scenario": "as-is", "squadsWithdrawn": 0}}]},
+      {"id": "Q3", "intent": ["benefit", "worth", "28", "claimed", "value"], "trust": "Calculated", "answer": "About {{benefits.continuing}} is still claimed for the continuing portfolio, on {{benefits.spend}} of spend, and none of it is validated yet.\n- $28.0M claimed, less the CFO's $6.0M overlap, is $22.0M; the pause and the stop remove $8.2M more.\n- At 37% to 67% realisation the planning range is {{benefits.range}} (illustrative).\n- Finance runs three tests by day 30: recurring, incremental, net of cost.", "sources": ["B0", "B5", "A5", "E2"], "tools": [{"tool": "getBenefits", "input": {"scenario": "recommended", "realisationLow": 0.37, "realisationHigh": 0.67}}]},
+      {"id": "Q4", "intent": ["attrition", "19%", "churn", "exits"], "trust": "Calculated", "answer": "Only if the run-rate roughly halves from month one, so the commitment should be renegotiated.\n- On a trailing-12-month basis, month six averages six old months at 25% and six new ones: 19% needs about 13% annualised, which gives {{attrition.at13}}%.\n- An immediate drop to a 19% run-rate still reads {{attrition.at19}}% at month six.\n- Commit instead to a 2 to 3 point trailing improvement, with critical-role and early-tenure exits reported separately.", "sources": ["C4", "A1", "E3", "E4"], "tools": [{"tool": "getTrailingAttrition", "input": {"runRate": 13, "month": 6}}, {"tool": "getTrailingAttrition", "input": {"runRate": 19, "month": 6}}]},
+      {"id": "Q5", "intent": ["60-day", "60 day", "accept", "contract", "16m", "client start"], "trust": "From the recommendation", "answer": "No. Offer a controlled pilot wave at day 60 and contractual full scope at about day 120.\n- Technology needs at least 90 days for the two integrations; Operations needs 100 to 120 days.\n- Full scope at day 120 defers about {{revenue.deferred120}} of first-year revenue; a failed start risks liability of roughly $24M to $48M at typical caps.\n- Walk away only if the client insists on full scope, 99% and uncapped remedies at day 60.", "sources": ["X4", "K1", "K2", "E12", "E14"], "tools": [{"tool": "getDeferredRevenue", "input": {"fullScopeDay": 120}}]},
+      {"id": "Q6", "intent": ["99", "sla mean", "what sla", "service level"], "trust": "From the recommendation", "answer": "The case does not define it, so ask before offering anything.\n- 99% of what: coding accuracy, turnaround, availability or collections?\n- The evidenced contract standard for coding accuracy is 95%; 99%-type targets usually describe system availability.\n- Offer a baselined SLA, with credits capped near 10% of monthly fees and excused events for client-side delays.", "sources": ["A3", "X4"], "tools": []},
+      {"id": "Q7", "intent": ["readout", "ceo update", "draft", "one page", "one-page"], "trust": "Judgement", "answer": "CEO readout, fortnight to day {{state.day}}\nHeadline: {{state.decisionsTaken}} of 6 decisions taken; the portfolio goes from seven programmes to five.\nOutcomes: client SLA {{state.sla}} against 96%; onboarding {{state.onboarding}} days against 75 for non-integration starts; EBITDA judged on a Finance-certified exit run-rate at day 180. Interim values are illustrative.\nBenefits: about $13.8M still claimed for the continuing portfolio; Finance tests due at day 30.\nNew client: pilot wave at day 60; full scope at about day 120; integrations need at least 90 days.\nRisks: quality status self-reported until verified; Technology at 9 to 10 FTE after the squad withdrawal.\nDecision needed from you: approve the contract counter-offer (D6).", "sources": ["O1", "O2", "O3", "B5", "D6"], "tools": [], "draft": true},
+      {"id": "Q8", "intent": ["operating model", "why not automation", "instead of automation", "op model"], "trust": "From the recommendation", "answer": "Its stop rests on capacity, timing and success rates, not on return.\n- It claims 2.7x, more than automation (1.9x) or the academy (1.8x).\n- Fewer than a quarter of redesigns succeed and 44% stall, and it waits on leadership decisions that the BU Head has four hours a week for.\n- Automation stays, re-scoped to standardised processes and sequenced behind onboarding, because it carries the margin lane.", "sources": ["P7", "P2", "P4", "E8"], "tools": []},
+      {"id": "Q9", "intent": ["own", "ownership", "red programme", "ceo ask", "accountab"], "trust": "Calculated", "answer": "Agree with the instinct and change the mechanism.\n- Personally owning five red programmes at about 13 hours a week each is about {{ceo.hoursNeeded}} hours, against {{ceo.hoursAvailable}} available.\n- The BU Head owns the portfolio and the two or three critical-path programmes and chairs a weekly red review; every other programme has one named leader.\n- The CEO gets a fortnightly one-page readout on Finance-validated numbers.", "sources": ["X5", "E11"], "tools": []},
+      {"id": "Q10", "intent": ["critical path", "sequence", "order of", "dependency", "dependencies"], "trust": "From the recommendation", "answer": "It runs through two scarce resources, not through a list of tasks.\n- Technology squads: onboarding redesign, then the new client's two integrations, then automation on standardised processes.\n- Operations senior managers: quality and onboarding redesign first.\n- Four weeks of buffer sit on critical-path milestones; quality runs in parallel because it needs no Technology squad.", "sources": ["R1", "R2", "E7"], "tools": []},
+      {"id": "Q11", "intent": ["decide", "decision", "who decides", "today"], "trust": "From the recommendation", "answer": "Six decisions today, each with a decider:\n1. Pause the new service launch: BU Head.\n2. Stop the operating model redesign as a programme: BU Head.\n3. Name owners for the two unowned programmes: BU Head.\n4. Make the CFO the benefits validator, with a line owner per benefit: BU Head with the CFO.\n5. Fix the Technology priority order: CTO, escalated to the CEO if not agreed.\n6. Approve the contract counter-offer: CEO, on the BU Head's recommendation.", "sources": ["D1", "D2", "D3", "D4", "D5", "D6"], "tools": []},
+      {"id": "Q12", "intent": ["ebitda", "margin", "19.5"], "trust": "From the recommendation", "answer": "Keep 19.5%, but as a Finance-certified month-6 exit run-rate rather than an in-period margin.\n- A straight-line ramp from 16.5% would average only about 18.0% over the six months (illustrative).\n- TruBridge took a full year to move from about 16.3% to 19.8%.\n- New-client ramp cost is shown separately, so the $16M win does not hide or swamp the margin story.", "sources": ["C2", "E1", "E2", "E21"], "tools": []}
+    ],
+    "fallback": "That isn't in the case data. Try one of these instead:"
+  }
+}
