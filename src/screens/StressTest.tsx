@@ -10,7 +10,13 @@ import {
 } from "lucide-react";
 import { data as d } from "../data/schema";
 import { getBenefits, money, incidentKpis, explain } from "../lib/calc";
-import { useCase, setCase, stepInject, timerText } from "../lib/store";
+import {
+  useCase,
+  setCase,
+  stepInject,
+  timerText,
+  useRehearsalClock,
+} from "../lib/store";
 import {
   Panel,
   Metric,
@@ -159,13 +165,21 @@ function Waterfall({ step }: { step: number }) {
 }
 export default function StressTest() {
   const step = useCase((s) => s.inject),
+    squad = useCase((s) => s.squad),
     [auto, play] = useState(false),
-    [running, run] = useState(false),
-    [time, setTime] = useState(0),
-    kpis = incidentKpis(step),
+    { started, elapsed, toggle, reset } = useRehearsalClock(),
+    [now, refresh] = useState(Date.now),
+    kpis = incidentKpis(step, squad),
     active = step > 0 && step < end,
     done = step >= end,
-    total = inject.script.length * 60;
+    total = inject.script.length * 60,
+    time = Math.min(
+      total,
+      Math.floor(
+        (elapsed + (started === null ? 0 : Math.max(0, now - started))) / 1000,
+      ),
+    ),
+    running = started !== null && time < total;
   useEffect(() => {
     if (!auto || done) return;
     const t = setInterval(stepInject, 3000);
@@ -173,15 +187,7 @@ export default function StressTest() {
   }, [auto, done]);
   useEffect(() => {
     if (!running) return;
-    const end = Date.now() + (total - time) * 1000;
-    const t = setInterval(() => {
-      const next = Math.min(
-        total,
-        total - Math.max(0, Math.ceil((end - Date.now()) / 1000)),
-      );
-      setTime(next);
-      if (next === total) run(false);
-    }, 250);
+    const t = setInterval(() => refresh(Date.now()), 250);
     return () => clearInterval(t);
   }, [running]);
   useEffect(() => {
@@ -201,13 +207,13 @@ export default function StressTest() {
         stepInject();
       }
       if (e.key.toLowerCase() === "t" && !e.metaKey && !e.ctrlKey) {
-        if (time >= total) setTime(0);
-        run(!running);
+        refresh(Date.now());
+        toggle();
       }
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [running, time]);
+  }, [toggle]);
   return (
     <div className="stack">
       <div
@@ -371,8 +377,8 @@ export default function StressTest() {
             <button
               className="secondary tiny"
               onClick={() => {
-                if (time >= total) setTime(0);
-                run(!running);
+                refresh(Date.now());
+                toggle();
               }}
             >
               {running ? <Pause size={13} /> : <Play size={13} />}{" "}
@@ -382,10 +388,7 @@ export default function StressTest() {
               title="Reset timer"
               aria-label="Reset timer"
               className="iconbtn"
-              onClick={() => {
-                run(false);
-                setTime(0);
-              }}
+              onClick={reset}
             >
               <RotateCcw size={14} />
             </button>

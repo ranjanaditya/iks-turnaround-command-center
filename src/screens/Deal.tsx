@@ -8,9 +8,11 @@ import {
   explain,
 } from "../lib/calc";
 import { useCase, setCase } from "../lib/store";
+import { contractStatus } from "../lib/brief";
 import {
   Panel,
   Metric,
+  Readiness,
   Rich,
   Table,
   ChartTable,
@@ -20,7 +22,8 @@ import {
 const c = d.contract,
   percent = (n: number) => (n / c.simulator.max) * 100 + "%";
 export default function Deal() {
-  const day = useCase((s) => s.fullScope),
+  const s = useCase(),
+    day = s.fullScope,
     u = useUI(),
     r = getDeferredRevenue({ fullScopeDay: day }),
     e = economics();
@@ -112,7 +115,7 @@ export default function Deal() {
             <span>Competitor · unverified</span>
           </div>
           <label className="range-label launch-slider">
-            Contractual full scope <b>Day {day}</b>
+            Simulated full scope <b>Day {day}</b>
             <input
               aria-label="Full-scope day"
               type="range"
@@ -263,6 +266,9 @@ export default function Deal() {
           ])}
         />
         <Chips ids={[c.precedent]} />
+      </Panel>
+      <Panel title="Client readiness review" sub={contractStatus(s)}>
+        <Readiness />
       </Panel>
       <Panel title="Why dates move" action={<AlertTriangle size={18} />}>
         <ul>

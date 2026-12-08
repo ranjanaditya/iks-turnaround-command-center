@@ -23,6 +23,7 @@ import { data as d, getEntity, labelFor } from "../data/schema";
 import { explain, type Explained } from "../lib/calc";
 import { provenance, quoted } from "./figures";
 import { pin, useCase } from "../lib/store";
+import { isSignedOff, reviewItems, signers } from "../lib/brief";
 
 export type Inspect = { metric: Explained; rect: DOMRect; pinned: boolean };
 export type UI = {
@@ -523,12 +524,10 @@ export function Sources({
 }
 export function Readiness() {
   const checks = useCase((s) => s.readiness);
-  const [msg, set] = useState("");
-  const items = [...d.readinessReview.items, "COO sign-off", "CTO sign-off"];
   return (
     <>
       <p>{d.readinessReview.signedBy}</p>
-      {items.map((s, i) => (
+      {reviewItems.map((s, i) => (
         <label key={s} className="check-line">
           <input
             type="checkbox"
@@ -542,18 +541,17 @@ export function Readiness() {
                 ? checks.filter((v) => v !== s)
                 : [...checks, s];
               if (!d.readinessReview.items.every((v) => next.includes(v)))
-                next = next.filter((v) => !v.endsWith("sign-off"));
+                next = next.filter((v) => !signers.includes(v));
               useCase.setState({ readiness: next });
-              set(next.length === items.length ? "Readiness signed off" : "");
             }}
           />
           {s}
         </label>
       ))}
-      {msg && (
+      {isSignedOff(checks) && (
         <span className="good">
           <Check size={14} />
-          {msg}
+          Readiness signed off
         </span>
       )}
     </>

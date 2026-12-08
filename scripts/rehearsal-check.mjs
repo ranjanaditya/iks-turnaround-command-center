@@ -1,7 +1,7 @@
 import { chromium } from "@playwright/test";
 import { writeFile, mkdir } from "node:fs/promises";
 const browser = await chromium.launch({ channel: "chrome" });
-const out = "test-results";
+const out = process.env.CHECK_OUTPUT || "test-results";
 await mkdir(out, { recursive: true });
 const measures = {};
 try {
@@ -10,7 +10,7 @@ try {
     reducedMotion: "no-preference",
   });
   const page = await ctx.newPage();
-  await page.goto("http://127.0.0.1:4187/");
+  await page.goto(process.env.PREVIEW_URL || "http://127.0.0.1:4187/");
   await page.waitForSelector(".engine");
   await page.waitForFunction(() => !document.querySelector(".app.boot"));
   measures.bootMs = await page.evaluate(() => Math.round(performance.now()));

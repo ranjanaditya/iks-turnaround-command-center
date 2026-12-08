@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { z } from "zod";
 import { data as d, type Scenario } from "../data/schema";
 import type { Answer } from "../ai/demo";
+import { isSignedOff } from "./brief";
 export type Stored = {
   scenario: Scenario;
   day: number;
@@ -111,7 +112,10 @@ export function markDecision(id: string) {
   const s = useCase.getState(),
     decided = { ...s.decided };
   if (id in decided) delete decided[id];
-  else decided[id] = s.day;
+  else {
+    if (id === "D6" && !isSignedOff(s.readiness)) return;
+    decided[id] = s.day;
+  }
   setCase({ decided });
 }
 export function pin(text: string) {
@@ -125,3 +129,25 @@ export function stepInject() {
 export function timerText(seconds: number) {
   return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
 }
+
+// The five-minute clock keeps running while the presenter visits another screen.
+export const useRehearsalClock = create<{
+  started: number | null;
+  elapsed: number;
+  toggle: () => void;
+  reset: () => void;
+}>((set) => ({
+  started: null,
+  elapsed: 0,
+  toggle: () =>
+    set(({ started, elapsed }) => {
+      const now = Date.now();
+      const spent = elapsed + (started === null ? 0 : now - started);
+      if (spent >= d.inject.script.length * 60000)
+        return { started: now, elapsed: 0 };
+      return started === null
+        ? { started: now }
+        : { started: null, elapsed: spent };
+    }),
+  reset: () => set({ started: null, elapsed: 0 }),
+}));

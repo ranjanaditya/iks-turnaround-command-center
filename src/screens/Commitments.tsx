@@ -143,7 +143,7 @@ export default function Commitments() {
               strokeDasharray="5 5"
             />
             <text x="26" y={y(attritionAsk) - 6}>
-              Ask {attritionAsk}%
+              Asked: below {attritionAsk}%
             </text>
             <path
               d={rates
@@ -269,7 +269,7 @@ export default function Commitments() {
             />
           </Panel>
           <Panel
-            title="Protected outcomes at the scrubber day"
+            title="Recommended outcomes at the scrubber day"
             action={<Illustrative />}
           >
             {d.outcomes.map((o) => (

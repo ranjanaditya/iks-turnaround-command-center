@@ -16,13 +16,23 @@ import { data as d } from "../data/schema";
 import {
   getCapacity,
   getBenefits,
+  money,
   dayText,
   explain,
   range,
   removed,
 } from "../lib/calc";
 import { useCase, markDecision } from "../lib/store";
-import { Panel, Metric, ChartTable, LED, Orb, useUI } from "../components/ui";
+import {
+  Panel,
+  Metric,
+  ChartTable,
+  LED,
+  Orb,
+  Readiness,
+  useUI,
+} from "../components/ui";
+import { contractStatus, isSignedOff } from "../lib/brief";
 import { Particles } from "../components/Atmosphere";
 import { related } from "../lib/relations";
 const icons = {
@@ -328,6 +338,7 @@ function Engine() {
 function Decisions() {
   const u = useUI(),
     s = useCase(),
+    [review, showReview] = useState(false),
     count = Object.keys(s.decided).length;
   return (
     <Panel
@@ -350,6 +361,8 @@ function Decisions() {
     >
       {d.decisions.map((v) => {
         const taken = v.id in s.decided;
+        const needsReview =
+          v.id === "D6" && !taken && !isSignedOff(s.readiness);
         return (
           <button
             key={v.id}
@@ -360,7 +373,9 @@ function Decisions() {
             onMouseLeave={() => u.setTrace("")}
             onFocus={() => u.setTrace(v.id)}
             onBlur={() => u.setTrace("")}
-            onClick={() => markDecision(v.id)}
+            onClick={() =>
+              needsReview ? showReview(true) : markDecision(v.id)
+            }
           >
             <span className="round-check">{taken && <Check size={13} />}</span>
             <code>{v.id}</code>
@@ -371,13 +386,22 @@ function Decisions() {
                 <em>
                   {taken
                     ? "decided day " + dayText(s.decided[v.id])
-                    : "Mark decided"}
+                    : needsReview
+                      ? "Review readiness"
+                      : "Mark decided"}
                 </em>
               </span>
             </span>
           </button>
         );
       })}
+      {(review || "D6" in s.decided) && (
+        <div className="detail" aria-label="Contract readiness">
+          <b>Contract readiness</b>
+          <p role="status">{contractStatus(s)}</p>
+          {review && <Readiness />}
+        </div>
+      )}
     </Panel>
   );
 }
@@ -392,11 +416,13 @@ function Facts() {
       rec ? d.programmes.length - removed.length : d.programmes.length,
       rec ? f[0].from + " → " + f[0].to : String(f[0].from),
       "Concurrent programmes in the selected scenario.",
-      d.programmes.length +
-        " − " +
-        removed.length +
-        " = " +
-        (d.programmes.length - removed.length),
+      rec
+        ? d.programmes.length +
+            " − " +
+            removed.length +
+            " = " +
+            (d.programmes.length - removed.length)
+        : "All " + d.programmes.length + " exhibit programmes",
       ["X2", "D1", "D2"],
     ),
     b.benefit,
@@ -408,7 +434,9 @@ function Facts() {
       ["X3"],
     ),
     explain(
-      d.contract.offerDays.contractualFullScope,
+      rec
+        ? d.contract.offerDays.contractualFullScope
+        : d.contract.clientAsk.startDay,
       rec
         ? d.contract.offerDays.pilot +
             " → ~" +
@@ -423,7 +451,9 @@ function Facts() {
   ];
   const captions = [
     rec ? "One paused, one stopped" : "Concurrent programmes today",
-    f[1].note,
+    !rec && s.inject >= 1
+      ? "Original claim. After the CFO overlap: " + money(b.afterOverlap)
+      : f[1].note,
     "Demanded / available at baseline",
     rec ? "Pilot wave → full scope (days)" : "Requested start (days)",
   ];
@@ -447,11 +477,7 @@ export default function Answer() {
     <div className="answer-grid">
       <div className="answer-main">
         <div className="screen-head">
-          <h1>
-            {d.screens[0].headline.split("five,")[0]}
-            <wbr />
-            five,{d.screens[0].headline.split("five,")[1]}
-          </h1>
+          <h1>{d.screens[0].headline}</h1>
           <p>{d.screens[0].subhead}</p>
           <div className="actions">
             <button className="primary" onClick={u.tour}>

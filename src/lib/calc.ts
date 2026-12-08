@@ -232,10 +232,11 @@ export const ownership = () => ({
   available: d.ceoReframe.hoursAvailable,
   perProgramme: d.ceoReframe.hoursAvailable / d.programmes.length,
 });
-export function incidentKpis(step: number) {
+export function incidentKpis(step: number, squadWithdrawn = false) {
   return Object.assign(
     {},
     d.inject.kpiStart,
+    squadWithdrawn ? { technology: d.inject.shocks[1].kpi.technology } : {},
     ...d.inject.shocks.slice(0, Math.max(0, step)).map((s) => s.kpi),
     step > d.inject.shocks.length ? d.inject.kpiAfterAnswer : {},
   ) as typeof d.inject.kpiStart;

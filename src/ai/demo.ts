@@ -4,13 +4,13 @@ import {
   getBenefits,
   getTrailingAttrition,
   getDeferredRevenue,
-  trajectory,
   ownership,
   money,
   range,
   attritionAsk,
 } from "../lib/calc";
 import type { Stored } from "../lib/store";
+import { caseBrief } from "../lib/brief";
 export type Trace = { name: string; input: string; result: string; ms: number };
 export type Answer = {
   q: string;
@@ -63,8 +63,18 @@ export function ask(
     trust = "From the recommendation",
     draft = false,
   ): Answer => ({ q, text, sources, trust, tools: traces, draft });
+  const lower = q.trim().toLowerCase();
+  direct ??= d.copilot.suggested.find(
+    (v) => v.q.toLowerCase() === lower,
+  )?.answer;
   const guarded = guard(q);
-  if (guarded)
+  const simulatingLaunch =
+    guarded?.id === "G3" &&
+    (/^what if\b/i.test(lower) || /^full[- ]scope\b.*\?$/.test(lower)) &&
+    d.copilot.whatIfs.some(
+      (w) => w.id === "W1" && new RegExp(w.pattern, "i").test(q),
+    );
+  if (guarded && !simulatingLaunch)
     return result(
       guarded.sayInstead,
       [
@@ -80,7 +90,6 @@ export function ask(
       ][d.claimGuard.indexOf(guarded)],
       "Claim corrected",
     );
-  const lower = q.toLowerCase();
   if (!direct)
     for (const w of d.copilot.whatIfs) {
       const match = q.match(new RegExp(w.pattern, "i"));
@@ -112,6 +121,11 @@ export function ask(
         };
       }
       if (w.id === "W2") {
+        if (
+          !/what if|run[- ]?rate|runs? at/i.test(q) &&
+          /reach|target|below/i.test(q)
+        )
+          continue;
         const r = run(
           w.tool,
           { runRate: n, month: 6 },
@@ -122,9 +136,11 @@ export function ask(
           runRate: n,
           ttm: Number(r.value).toFixed(1),
           verdict:
-            Number(r.value) <= attritionAsk
-              ? "That meets the ask on paper."
-              : "That misses the ask. Commit to a 2 to 3 point trailing improvement.",
+            Number(r.value) < attritionAsk
+              ? "That meets the below-19% target on paper."
+              : Number(r.value) === attritionAsk
+                ? "That reaches 19% exactly. The original target requires a rate below 19%."
+                : "That misses the below-19% target. Commit to a 2 to 3 point trailing improvement.",
         };
       }
       if (w.id === "W3") {
@@ -155,7 +171,11 @@ export function ask(
         );
         vars = { techLow: t.low, techHigh: t.high };
       }
-      return result(fill(w.template, vars), w.sources, w.trust);
+      const template =
+        w.id === "W2"
+          ? "A {{runRate}}% annualised run-rate from month one gives a trailing-12-month rate of {{ttm}}% at month six. {{verdict}}"
+          : w.template;
+      return result(fill(template, vars), w.sources, w.trust);
     }
   if (direct === "screen" || lower === "explain this screen") {
     const sc = d.screens.find((s) => s.id === screen)!,
@@ -191,7 +211,14 @@ export function ask(
       "We propose a controlled pilot wave, followed by contractual full scope once the integrations and staffing gates are met.\n\n" +
         d.contract.offer
           .filter((t) => !t.critical && t.term !== "Line for Sales")
-          .map((t) => t.term + " — " + t.proposal)
+          .map(
+            (t) =>
+              t.term +
+              " — " +
+              (t.term === "Day " + d.contract.offerDays.contractualFullScope
+                ? "Contractual full scope, with an incentive for early delivery."
+                : t.proposal),
+          )
           .join("\n\n"),
       ["X4", "K2", "A3"],
       "Judgement",
@@ -278,11 +305,39 @@ export function ask(
     vars["ceo.hoursAvailable"] = c.available;
   }
   if (answer.id === "Q7") {
-    vars["state.day"] = state.day;
-    vars["state.decisionsTaken"] = Object.keys(state.decided).length;
-    vars["state.sla"] = trajectory(d.outcomes[0], state.day).toFixed(1) + "%";
-    vars["state.onboarding"] = Math.round(trajectory(d.outcomes[1], state.day));
+    const brief = caseBrief(state);
+    return result(
+      [
+        "CEO readout, fortnight to day " + state.day,
+        brief.portfolio +
+          " " +
+          Object.keys(state.decided).length +
+          " of " +
+          d.decisions.length +
+          " decisions recorded.",
+        brief.outcomeBasis +
+          ": " +
+          brief.outcomes.map((o) => o.name + " " + o.display).join(", ") +
+          ". Day-180 terms are 96% SLA, 75 days for non-integration starts and a Finance-certified 19.5% EBITDA exit run-rate.",
+        brief.finance,
+        brief.terms + " " + brief.approval,
+        brief.risk +
+          " Verify the quality programme’s self-reported status by day " +
+          d.benefits.financeTestsDue +
+          ".",
+      ].join("\n\n"),
+      [...answer.sources, "X3", "A8", "T5"],
+      answer.trust,
+      true,
+    );
   }
+  if (answer.id === "Q4")
+    return result(
+      fill(answer.answer, vars) +
+        "\nA 13% run-rate reaches exactly 19.0%. To finish below 19%, the new run-rate must be lower than 13%.",
+      answer.sources,
+      answer.trust,
+    );
   return result(
     fill(answer.answer, vars),
     answer.sources,

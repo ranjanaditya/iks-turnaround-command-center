@@ -1,10 +1,10 @@
 import { data as d } from "../data/schema";
 import { useCase } from "../lib/store";
-import { getBenefits, money, trajectory, dayText } from "../lib/calc";
+import { dayText } from "../lib/calc";
+import { caseBrief } from "../lib/brief";
 export function Readout() {
   const s = useCase(),
-    b = getBenefits(),
-    pins = s.pins.filter((p) => !p.startsWith("CEO readout, fortnight to day"));
+    brief = caseBrief(s);
   return (
     <article className="print-readout">
       <header>
@@ -23,18 +23,15 @@ export function Readout() {
         <thead>
           <tr>
             <th>Measure</th>
-            <th>Day {s.day} · illustrative</th>
+            <th>{brief.outcomeBasis}</th>
             <th>Day {d.meta.horizonDays} terms</th>
           </tr>
         </thead>
         <tbody>
-          {d.outcomes.map((o) => (
+          {brief.outcomes.map((o) => (
             <tr key={o.id}>
               <td>{o.name}</td>
-              <td>
-                {trajectory(o, s.day).toFixed(o.unit === "days" ? 0 : 1)}{" "}
-                {o.unit}
-              </td>
+              <td>{o.display}</td>
               <td>
                 {o.target} {o.unit} · {o.framing}
               </td>
@@ -44,11 +41,10 @@ export function Readout() {
       </table>
       <h2>Portfolio and commercial position</h2>
       <p>
-        {money(b.continuing)} claimed for the continuing portfolio on{" "}
-        {money(b.spend)} spend. Finance tests recurring, incremental and net of
-        cost by day {d.benefits.financeTestsDue}. The counter-offer is a
-        controlled pilot on day {d.contract.offerDays.pilot} and contractual
-        full scope at about day {d.contract.offerDays.contractualFullScope}.
+        {brief.portfolio} {brief.finance}
+      </p>
+      <p>
+        {brief.terms} {brief.approval}
       </p>
       <h2>Decisions and owners</h2>
       {d.decisions.map((v) => (
@@ -64,16 +60,13 @@ export function Readout() {
       ))}
       <h2>Risks and escalation</h2>
       <p>
-        {s.inject >= 2 || s.squad
-          ? "T5 tripped. Technology is at 9 to 10 FTE against 23 demanded."
-          : "The CTO must confirm squad order."}{" "}
-        Verify quality’s self-reported status by day{" "}
+        {brief.risk} Verify quality’s self-reported status by day{" "}
         {d.benefits.financeTestsDue}.
       </p>
-      {pins.length > 0 && (
+      {s.pins.length > 0 && (
         <>
           <h2>Pinned notes</h2>
-          {pins.map((p, i) => (
+          {s.pins.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </>

@@ -91,7 +91,22 @@ const cases = z.object({
   }),
 });
 export const validation = cases.safeParse(raw);
-export const data = raw;
+// Keep the supplied exhibit intact and use the final solution's distinction between the two cuts.
+const screenCopy: Record<string, { headline?: string; subhead: string }> = {
+  answer: {
+    headline: "Protect three outcomes and renegotiate five commitments",
+    subhead:
+      "Pause the new service launch and stop the operating model redesign. Technology squads and Operations senior managers set the pace.",
+  },
+  "stress-test": {
+    subhead:
+      "Four shocks put the launch pause, the redesign stop and the client counter-offer to the steering committee.",
+  },
+};
+export const data = {
+  ...raw,
+  screens: raw.screens.map((s) => ({ ...s, ...screenCopy[s.id] })),
+};
 export type Programme = (typeof raw.programmes)[number];
 export type Scenario = "recommended" | "as-is";
 export type Entity = Record<string, unknown>;

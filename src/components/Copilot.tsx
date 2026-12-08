@@ -13,8 +13,11 @@ import { data as d, labelFor } from "../data/schema";
 import { ask, type Answer } from "../ai/demo";
 import { answerQuestion } from "../ai/provider";
 import { useCase, setCase, pin } from "../lib/store";
+import { contractStatus } from "../lib/brief";
 import { Orb, Close, LED, Chips, useUI, Fold } from "./ui";
 export type Request = { seq: number; q: string; direct?: string };
+const isCeoReadout = (a: Answer) =>
+  a.draft && a.text.startsWith("CEO readout, fortnight to day");
 export function screenFor(id: string) {
   if (/^P\d|^X3$|^A6$|^A8$/.test(id)) return "portfolio";
   if (/^C\d|^O\d|^A1$/.test(id)) return "commitments";
@@ -258,10 +261,17 @@ export default function Copilot({
                 <Copy />
                 Copy
               </button>
-              <button onClick={() => add(a)}>
-                <Pin />
-                Pin to readout
-              </button>
+              {isCeoReadout(a) ? (
+                <button onClick={() => window.print()}>
+                  <Printer />
+                  Print current readout
+                </button>
+              ) : (
+                <button onClick={() => add(a)}>
+                  <Pin />
+                  Pin to readout
+                </button>
+              )}
               {a.sources.length > 0 && (
                 <button onClick={() => show(a)}>
                   <LocateFixed />
@@ -363,6 +373,7 @@ export default function Copilot({
             <Close act={() => setDraft(null)} />
           </div>
           <div className="draft-text">{draft.text}</div>
+          {draft.sources.includes("K2") && <p>{contractStatus(s)}</p>}
           <Chips ids={draft.sources} />
           <div className="actions">
             <button className="secondary" onClick={() => copy(draft.text)}>
@@ -371,11 +382,12 @@ export default function Copilot({
             <button
               className="primary"
               onClick={() => {
-                add(draft);
+                if (isCeoReadout(draft)) window.print();
+                else add(draft);
                 setDraft(null);
               }}
             >
-              Add to readout
+              {isCeoReadout(draft) ? "Print current readout" : "Add to readout"}
             </button>
           </div>
         </div>

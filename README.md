@@ -27,7 +27,7 @@ The build produces the deployable static site in `dist` and the portable HTML in
 
 - Start the guided tour on **Answer**. Space and the left and right arrow keys move between stops. Auto-play takes 20 seconds per stop. Escape exits.
 - Use **1–8** to jump between screens. Use **P** for presenter view with an elapsed timer. The day slider moves by one day with an arrow, or ten with Shift and an arrow.
-- On **Answer**, mark a decision and inspect its entry under **Operating system → Decision log**.
+- On **Answer**, mark a decision and inspect its entry under **Operating system → Decision log**. For the contract counter-offer, complete the readiness checklist and obtain COO and CTO sign-off before recording the CEO decision. The same checklist is available on **$16M deal** and **Stakeholders**.
 - On **Portfolio**, apply the pause and stop or withdraw a squad. Function rows retain exhibit demand because the case gives no signed-off replacement allocation.
 - On **$16M deal**, drag the full-scope date. The pilot and contractual dates remain distinguishable from the internal delivery target.
 - On **Stress test**, start the inject, log each response and reveal the recommendation. The CTO shock changes Technology availability across the app and trips T5. **T** starts or pauses the five-minute script.
@@ -73,6 +73,7 @@ Run the preview on port 4187 and use the following commands with Google Chrome i
 
 ```sh
 node scripts/presentation-check.mjs
+node scripts/case-workflow-check.mjs
 node scripts/offline-check.mjs
 ```
 
