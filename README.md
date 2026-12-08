@@ -4,6 +4,8 @@ An eight-screen React and TypeScript prototype of the Director, PMO interview ca
 
 ## Open the prototype
 
+Open the [interview panel demo](https://iks-turnaround-command-center.vercel.app/) without signing in. Vercel automatically updates this URL after a successful build from `main`.
+
 Open **dist/Turnaround Command Center.html** in a browser for a completely offline demo, including the first launch. The hosted edition also caches its screens and fonts after the first successful online load. The evidence library includes external source links, which require a connection.
 
 For development, use Node 22 or later.
